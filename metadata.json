@@ -1,0 +1,6 @@
+{
+  "name": "Project Alpha Service Management",
+  "description": "High-fidelity interactive service management dashboard for logistics, issue tracking, procurement, and bulk inventory control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
