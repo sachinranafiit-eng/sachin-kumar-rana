@@ -254,33 +254,33 @@ export default function BulkModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-8 backdrop-blur-md bg-black/70 font-sans select-none">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-8 glass-overlay font-sans select-none">
       <motion.div
         initial={{ opacity: 0, scale: 0.98, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="bg-[#0a0a0a] w-full max-w-[1280px] h-full max-h-[850px] shadow-2xl rounded-xl border border-white/10 flex flex-col overflow-hidden"
+        className="bg-white w-full max-w-[1280px] h-full max-h-[850px] shadow-2xl rounded-xl border border-[#c3c6d7] flex flex-col overflow-hidden"
       >
         {/* Modal Header */}
-        <div className="px-8 py-5 border-b border-white/10 flex items-center justify-between bg-[#0f0f0f]">
+        <div className="px-8 py-5 border-b border-[#c3c6d7] flex items-center justify-between bg-white">
           <div>
-            <h3 className="text-2xl font-serif italic text-white leading-snug">
+            <h3 className="text-xl font-bold text-[#131b2e] leading-snug">
               Bulk Inventory Management
             </h3>
-            <p className="text-white/60 text-[13px] mt-1 leading-tight">
+            <p className="text-[#505f76] text-[13px] mt-1 leading-tight">
               Add items to stock or issue them to specific project locations.
             </p>
           </div>
           <div className="flex items-center gap-3">
             <button
-               onClick={handleCSVImport}
-               className="flex items-center gap-2 px-4 py-2 border border-white/10 rounded-lg text-white/70 hover:bg-white/5 transition-colors text-[11px] uppercase tracking-wider font-semibold cursor-pointer"
+              onClick={handleCSVImport}
+              className="flex items-center gap-2 px-4 py-2 border border-[#c3c6d7] rounded-lg text-[#505f76] hover:bg-[#f2f3ff] transition-colors text-[13px] font-semibold cursor-pointer"
             >
-              <Upload className="w-4 h-4 text-white/40" />
+              <Upload className="w-4 h-4 text-[#737686]" />
               Import CSV
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 hover:bg-white/5 text-white/40 hover:text-red-400 rounded-full transition-colors cursor-pointer"
+              className="p-1.5 hover:bg-slate-100 text-[#737686] hover:text-[#ba1a1a] rounded-full transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
@@ -289,10 +289,10 @@ export default function BulkModal({
         </div>
 
         {/* Dynamic excel Spreadsheet table */}
-        <div className="flex-1 overflow-auto p-0 bg-[#0a0a0a] custom-scrollbar-vertical">
+        <div className="flex-1 overflow-auto p-0 bg-white custom-scrollbar-vertical">
           <table className="w-full border-collapse">
-            <thead className="sticky top-0 z-10 bg-white/[0.02] border-b border-white/10">
-              <tr className="text-white/40 text-[10px] font-bold uppercase tracking-wider text-left">
+            <thead className="sticky top-0 z-10 bg-slate-50 border-b border-[#c3c6d7]">
+              <tr className="text-[#505f76] text-[12px] font-bold uppercase tracking-wider text-left">
                 <th className="w-12 px-4 py-3 text-center">Row</th>
                 <th className="px-4 py-3">Item Name / SKU</th>
                 <th className="px-4 py-3 w-32">Quantity</th>
@@ -302,7 +302,7 @@ export default function BulkModal({
                 <th className="w-12 px-4 py-3"></th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-[#cbd5e7]/30">
               {rows.map((row, idx) => {
                 // Autocomplete searching list
                 const filteredSuggestions = items.filter(
@@ -315,10 +315,10 @@ export default function BulkModal({
                 return (
                   <tr
                     key={row.localId}
-                    className="hover:bg-white/5 transition-colors group relative"
+                    className="hover:bg-[#f2f3ff]/30 transition-colors group relative"
                   >
                     {/* Index numerical badge */}
-                    <td className="px-4 py-2.5 text-center text-white/30 font-mono text-[12px]">
+                    <td className="px-4 py-2.5 text-center text-[#8c94a5] font-mono text-[12px]">
                       {idx + 1}
                     </td>
 
@@ -333,22 +333,22 @@ export default function BulkModal({
                           onFocus={() => {
                             setRows(rows.map(r => r.localId === row.localId ? { ...r, showDropdown: true } : r));
                           }}
-                          className="w-full h-8 px-3 rounded border border-white/5 hover:border-white/20 focus:border-[#C5A059] bg-[#111111]/35 focus:bg-zinc-900 text-[13px] text-white transition-all outline-none"
+                          className="w-full h-8 px-3 rounded border border-transparent hover:border-[#c3c6d7] focus:border-[#004ac6] bg-transparent focus:bg-white text-[13px] text-[#131b2e] transition-all outline-none"
                         />
-                        <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 w-3.5 h-3.5" />
+                        <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8c94a5] w-3.5 h-3.5" />
                       </div>
 
                       {/* Suggestions list dropdown overlay */}
                       {row.showDropdown && filteredSuggestions.length > 0 && (
-                        <div className="absolute left-2 right-2 mt-1 bg-[#141414] border border-white/10 rounded-lg shadow-2xl max-h-48 overflow-y-auto z-50 divide-y divide-white/5">
+                        <div className="absolute left-2 right-2 mt-1 bg-white border border-[#cbd5e7] rounded-lg shadow-xl max-h-48 overflow-y-auto z-50 divide-y divide-slate-100">
                           {filteredSuggestions.map((item) => (
                             <button
                               key={item.id}
                               onClick={() => handleSelectItem(row.localId, item)}
-                              className="w-full text-left px-3 py-2 hover:bg-white/5 hover:text-[#C5A059] text-[12.5px] font-medium flex justify-between items-center transition-colors cursor-pointer text-white"
+                              className="w-full text-left px-3 py-2 hover:bg-[#eaedff] hover:text-[#004ac6] text-[12.5px] font-medium flex justify-between items-center transition-colors cursor-pointer"
                             >
                               <span className="truncate">{item.name}</span>
-                              <span className="font-mono text-[11px] text-white/40 ml-2">
+                              <span className="font-mono text-[11px] text-[#737686] ml-2">
                                 {item.id} (Stock: {item.stockLevel} {item.unit})
                               </span>
                             </button>
@@ -379,7 +379,7 @@ export default function BulkModal({
                         min="0"
                         value={row.qty || ''}
                         onChange={(e) => handleQtyChange(row.localId, e.target.value)}
-                        className="w-full h-8 px-3 rounded border border-white/5 hover:border-white/20 focus:border-[#C5A059] bg-[#111111]/35 focus:bg-zinc-900 text-[13px] text-white transition-all outline-none font-mono"
+                        className="w-full h-8 px-3 rounded border border-transparent hover:border-[#c3c6d7] focus:border-[#004ac6] bg-transparent focus:bg-white text-[13px] text-[#131b2e] transition-all outline-none font-mono"
                       />
                     </td>
 
@@ -388,15 +388,15 @@ export default function BulkModal({
                       <select
                         value={row.destination}
                         onChange={(e) => handleDestinationChange(row.localId, e.target.value)}
-                        className={`w-full h-8 px-2 rounded border border-white/5 hover:border-white/20 focus:border-[#C5A059] bg-[#111111]/35 focus:bg-zinc-900 text-[13px] transition-all outline-none cursor-pointer ${
-                          row.destination === 'Select destination...' ? 'text-white/30' : 'text-white'
+                        className={`w-full h-8 px-2 rounded border border-transparent hover:border-[#c3c6d7] focus:border-[#004ac6] bg-transparent focus:bg-white text-[13px] transition-all outline-none cursor-pointer ${
+                          row.destination === 'Select destination...' ? 'text-slate-400' : 'text-[#131b2e]'
                         }`}
                       >
-                        <option disabled className="bg-[#0a0a0a] text-white/30">Select destination...</option>
-                        <option value="Project Alpha - Site B" className="bg-[#0a0a0a] text-white">Project Alpha - Site B</option>
-                        <option value="Central Warehouse" className="bg-[#0a0a0a] text-white">Central Warehouse</option>
-                        <option value="Maintenance Yard" className="bg-[#0a0a0a] text-white">Maintenance Yard</option>
-                        <option value="Downtown Phase 3 Expansion" className="bg-[#0a0a0a] text-white">Downtown Phase 3 Expansion</option>
+                        <option disabled>Select destination...</option>
+                        <option value="Project Alpha - Site B">Project Alpha - Site B</option>
+                        <option value="Central Warehouse">Central Warehouse</option>
+                        <option value="Maintenance Yard">Maintenance Yard</option>
+                        <option value="Downtown Phase 3 Expansion">Downtown Phase 3 Expansion</option>
                       </select>
                     </td>
 
@@ -406,7 +406,7 @@ export default function BulkModal({
                         type="date"
                         value={row.date}
                         onChange={(e) => handleDateChange(row.localId, e.target.value)}
-                        className="w-full h-8 px-3 rounded border border-white/5 hover:border-white/20 focus:border-[#C5A059] bg-[#111111]/35 focus:bg-zinc-900 text-[13px] text-white transition-all outline-none"
+                        className="w-full h-8 px-3 rounded border border-transparent hover:border-[#c3c6d7] focus:border-[#004ac6] bg-transparent focus:bg-white text-[13px] text-[#131b2e] transition-all outline-none"
                       />
                     </td>
 
@@ -417,7 +417,7 @@ export default function BulkModal({
                         placeholder="..."
                         value={row.note}
                         onChange={(e) => handleNoteChange(row.localId, e.target.value)}
-                        className="w-full h-8 px-3 rounded border border-white/5 hover:border-white/20 focus:border-[#C5A059] bg-[#111111]/35 focus:bg-zinc-900 text-[13px] text-white transition-all outline-none"
+                        className="w-full h-8 px-3 rounded border border-transparent hover:border-[#c3c6d7] focus:border-[#004ac6] bg-transparent focus:bg-white text-[13px] text-[#131b2e] transition-all outline-none"
                       />
                     </td>
 
@@ -425,7 +425,7 @@ export default function BulkModal({
                     <td className="px-4 py-2.5 text-center">
                       <button
                         onClick={() => handleRemoveRow(row.localId)}
-                        className="p-1 hover:bg-white/5 text-white/30 hover:text-red-400 rounded transition-colors cursor-pointer"
+                        className="p-1 hover:bg-slate-100 text-slate-400 hover:text-[#ba1a1a] rounded transition-colors cursor-pointer"
                         title="Delete Row"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -438,10 +438,10 @@ export default function BulkModal({
           </table>
 
           {/* Plus Add New Row CTA button */}
-          <div className="p-5 border-t border-white/5 flex justify-center">
+          <div className="p-5 border-t border-slate-100 flex justify-center">
             <button
               onClick={handleAddRow}
-              className="flex items-center gap-2 text-[#C5A059] hover:text-[#C5A059]/85 cursor-pointer font-serif italic text-sm tracking-wide"
+              className="flex items-center gap-2 text-[#004ac6] hover:text-[#003ea8] hover:underline decoration-2 underline-offset-4 text-[13px] font-bold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Add New Row
@@ -450,22 +450,22 @@ export default function BulkModal({
         </div>
 
         {/* Modal Footer Summary Bar */}
-        <div className="px-8 py-5 bg-[#0f0f0f] border-t border-white/10 flex items-center justify-between shadow-xs select-none">
+        <div className="px-8 py-5 bg-[#faf8ff] border-t border-[#cbd5e7] flex items-center justify-between shadow-xs select-none">
           {/* Dynamic computations output stats */}
           <div className="flex items-center gap-8">
             <div className="flex flex-col">
-              <span className="text-white/40 text-[9px] uppercase tracking-widest font-extrabold pb-1">
+              <span className="text-[#8c94a5] text-[10px] font-extrabold uppercase tracking-widest">
                 Total Items
               </span>
-              <span className="text-[#C5A059] font-serif italic text-lg leading-none">
+              <span className="text-[#131b2e] font-bold text-[14.5px]">
                 {uniqueSKUs} Unique SKUs
               </span>
             </div>
             <div className="flex flex-col">
-              <span className="text-white/40 text-[9px] uppercase tracking-widest font-extrabold pb-1">
+              <span className="text-[#8c94a5] text-[10px] font-extrabold uppercase tracking-widest">
                 Total Units
               </span>
-              <span className="text-[#C5A059] font-serif italic text-lg leading-none">
+              <span className="text-[#131b2e] font-bold text-[14.5px]">
                 {totalUnitsCalculated.toLocaleString()} Units
               </span>
             </div>
@@ -474,21 +474,21 @@ export default function BulkModal({
           {/* Core action confirmation triggers */}
           <div className="flex items-center gap-3">
             <button
-               onClick={onClose}
-               className="px-5 py-2.5 bg-transparent border border-white/15 text-white/70 hover:bg-white/5 rounded-lg text-[12px] font-bold uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
+              onClick={onClose}
+              className="px-5 py-2.5 bg-white hover:bg-slate-50 border border-[#c3c6d7] text-[#505f76] rounded-lg text-[12.5px] font-bold transition-all active:scale-95 cursor-pointer"
             >
               Cancel
             </button>
-            <div className="h-6 w-[1px] bg-white/10 mx-1"></div>
+            <div className="h-6 w-[1px] bg-[#c3c6d7] mx-1"></div>
             <button
               onClick={handleConfirmAddSubmit}
-              className="px-5 py-2.5 bg-white/5 border border-white/10 hover:bg-white/10 text-white/90 rounded-lg text-[12.5px] font-serif italic transition-all active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 bg-[#505f76] hover:bg-[#3d4a5d] text-white rounded-lg text-[12.5px] font-bold transition-all active:scale-95 cursor-pointer hover:shadow-xs"
             >
               Confirm Bulk Add
             </button>
             <button
               onClick={handleConfirmIssueSubmit}
-              className="px-5 py-2.5 bg-[#C5A059] text-black font-serif italic font-extrabold hover:bg-[#C5A059]/95 rounded-lg text-[12.5px] transition-all active:scale-95 cursor-pointer"
+              className="px-5 py-2.5 bg-[#004ac6] hover:bg-[#003ea8] text-white rounded-lg text-[12.5px] font-bold transition-all active:scale-95 cursor-pointer hover:shadow-md"
             >
               Confirm Bulk Issue
             </button>

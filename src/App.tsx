@@ -271,7 +271,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#E5E5E5] antialiased overflow-x-hidden font-sans selection:bg-[#C5A059] selection:text-black">
+    <div className="min-h-screen bg-[#faf8ff] text-[#131b2e] antialiased overflow-x-hidden font-sans">
       {/* Sidebar Component Fixed Positioning layout */}
       <Sidebar
         activeTab={activeTab}
@@ -341,15 +341,15 @@ export default function App() {
 
               {/* Simple Backup Tab Views to capture all sidebar parameters politely */}
               {activeTab === 'settings' && (
-                <div className="bg-[#111111] border border-white/10 rounded-xl p-8 max-w-xl text-center">
-                  <Sliders className="w-10 h-10 text-[#C5A059] mx-auto mb-4" />
-                  <h3 className="text-lg font-bold font-serif italic text-white mb-2">Systems Adjustment Console</h3>
-                  <p className="text-white/60 text-[13.5px] leading-relaxed mb-6">
-                    Aesthetics are calibrated for L'Obscur Sophisticated Dark high density layouts. You can clear and restore state parameters should you wish to review native starting presets.
+                <div className="bg-white border border-[#c3c6d7] rounded-xl p-8 max-w-xl shadow-xs text-center">
+                  <Sliders className="w-10 h-10 text-[#004ac6] mx-auto mb-4" />
+                  <h3 className="text-lg font-bold text-[#131b2e] mb-2">Systems Adjustment Console</h3>
+                  <p className="text-[#505f76] text-[13.5px] leading-relaxed mb-6">
+                    Aesthetics are calibrated for macOS hig high density layouts. You can clear and restore state parameters should you wish to review native starting presets.
                   </p>
                   <button
                     onClick={handleResetDemoState}
-                    className="px-6 py-2 bg-[#ba1a1a] text-white hover:bg-[#ba1a1a]/80 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 mx-auto cursor-pointer"
+                    className="px-6 py-2 bg-[#ba1a1a] text-white hover:bg-[#93000a] text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 mx-auto"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Reset Client Storage Presets
@@ -358,24 +358,24 @@ export default function App() {
               )}
 
               {activeTab === 'procurement' && (
-                <div className="bg-[#111111] border border-white/10 rounded-xl p-8 max-w-xl">
-                  <span className="inline-block px-2.5 py-0.5 rounded bg-[#C5A059]/10 text-[#C5A059] text-[10px] uppercase tracking-[0.2em] font-bold mb-3">
+                <div className="bg-white border border-[#c3c6d7] rounded-xl p-8 max-w-xl shadow-xs">
+                  <span className="inline-block px-2 py-0.5 rounded bg-amber-50 text-[#7d2d00] text-[10px] font-bold uppercase tracking-wider mb-3">
                     Contractor Operations
                   </span>
-                  <h3 className="text-xl font-bold font-serif italic text-white mb-2">Financial Restructuring Overview</h3>
-                  <p className="text-white/60 text-[13.5px] leading-relaxed mb-6">
+                  <h3 className="text-lg font-bold text-[#131b2e] mb-2">Financial Restructuring Overview</h3>
+                  <p className="text-[#505f76] text-[13.5px] leading-relaxed mb-6">
                     Total budget authorized for Project Alpha represents $284.5k across multiple segments. Select issues and logistic lines trigger purchase orders dynamically.
                   </p>
                   <div className="flex gap-4">
                     <button
                       onClick={() => setActiveTab('construction')}
-                      className="px-5 py-2 bg-[#C5A059] hover:bg-[#C5A059]/90 text-black text-xs font-bold rounded-lg transition-all cursor-pointer"
+                      className="px-4 py-2 bg-[#004ac6] text-white hover:bg-[#003ea8] text-xs font-bold rounded-lg transition-all"
                     >
                       Authorize Pending POs
                     </button>
                     <button
                       onClick={handleGeneratePO}
-                      className="px-5 py-2 border border-white/20 text-white hover:bg-white/5 text-xs font-bold rounded-lg transition-all cursor-pointer"
+                      className="px-4 py-2 border border-[#c3c6d7] text-[#131b2e] hover:bg-slate-55 text-xs font-bold rounded-lg transition-all"
                     >
                       Issue Reorder Order
                     </button>
@@ -408,7 +408,7 @@ export default function App() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-8 right-8 bg-[#111111] text-white px-5 py-3.5 rounded-lg shadow-2xl border border-white/10 z-[100] flex items-center gap-3"
+            className="fixed bottom-8 right-8 bg-[#283044] text-white px-5 py-3.5 rounded-lg shadow-2xl border border-slate-700 z-[100] flex items-center gap-3 ring-4 ring-black/5"
           >
             <CheckCircle2 className="w-5 h-5 text-emerald-400" />
             <span className="text-[13px] font-semibold text-slate-100">{toastMessage}</span>
@@ -425,24 +425,24 @@ export default function App() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedActivity(null)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+              className="absolute inset-0 bg-black/30 backdrop-blur-xs"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#111111] rounded-xl shadow-2xl border border-white/10 w-full max-w-sm p-6 relative z-10 text-[13px] text-[#E5E5E5]"
+              className="bg-white rounded-xl shadow-2xl border border-[#cbd5e7] w-full max-w-sm p-6 relative z-10 text-[13px]"
             >
-              <div className="flex items-center gap-2.5 mb-3 pb-2 border-b border-white/5">
-                <ShieldAlert className="w-5 h-5 text-[#C5A059]" />
-                <h4 className="font-serif italic text-lg text-white">Activity Insight</h4>
+              <div className="flex items-center gap-2.5 mb-3 pb-2 border-b border-slate-100">
+                <ShieldAlert className="w-5 h-5 text-[#004ac6]" />
+                <h4 className="font-bold text-lg text-[#131b2e]">Activity Insight</h4>
               </div>
-              <p className="font-semibold text-white mb-1">{selectedActivity.title}</p>
-              <p className="text-white/60 leading-relaxed">{selectedActivity.details}</p>
-              <p className="text-[11px] text-white/40 mt-3">Logged: {selectedActivity.time} • meta: {selectedActivity.meta}</p>
+              <p className="font-semibold text-slate-900 mb-1">{selectedActivity.title}</p>
+              <p className="text-slate-650 leading-relaxed">{selectedActivity.details}</p>
+              <p className="text-[11px] text-slate-400 mt-3">Logged: {selectedActivity.time} • meta: {selectedActivity.meta}</p>
               <button
                 onClick={() => setSelectedActivity(null)}
-                className="mt-5 w-full py-2 bg-white/5 hover:bg-white/10 text-white font-bold rounded-lg transition-all cursor-pointer"
+                className="mt-5 w-full py-2 bg-slate-100 hover:bg-slate-200 text-[#505f76] font-bold rounded-lg transition-all cursor-pointer"
               >
                 Close Spec Detail
               </button>

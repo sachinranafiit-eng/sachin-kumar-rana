@@ -18,19 +18,19 @@ export default function Sidebar({ activeTab, setActiveTab, onNewProject }: Sideb
   ];
 
   return (
-    <aside className="w-[260px] h-screen fixed left-0 top-0 bg-[#0d0d0d] border-r border-white/10 flex flex-col py-8 z-30">
+    <aside className="w-[260px] h-screen fixed left-0 top-0 bg-white border-r border-[#e2e7ff] flex flex-col py-6 z-30">
       {/* Brand Header */}
-      <div className="px-6 mb-10">
-        <h1 className="font-serif italic text-2xl tracking-tight text-white">
+      <div className="px-6 mb-8">
+        <h1 className="font-sans text-2xl font-bold tracking-tight text-[#131b2e] leading-tight">
           Project Alpha
         </h1>
-        <p className="font-sans text-[10px] tracking-[0.25em] uppercase text-white/50 mt-1.5">
+        <p className="font-sans text-[13px] text-[#505f76] mt-0.5">
           Service Management
         </p>
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 px-3 space-y-1.5 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 px-3 space-y-1 overflow-y-auto custom-scrollbar">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -39,44 +39,44 @@ export default function Sidebar({ activeTab, setActiveTab, onNewProject }: Sideb
               key={item.id}
               id={`sidebar-link-${item.id}`}
               onClick={() => setActiveTab(item.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer active:scale-[0.98] text-left group ${
+              className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 cursor-pointer active:scale-[0.98] text-left group ${
                 isActive
-                  ? 'bg-[#C5A059]/10 text-[#C5A059] border-l-4 border-[#C5A059] font-medium rounded-l-none'
-                  : 'text-white/50 hover:bg-white/5 hover:text-white'
+                  ? 'bg-[#eaedff] text-[#004ac6] border-l-4 border-[#004ac6] font-semibold rounded-l-none'
+                  : 'text-[#505f76] hover:bg-[#f2f3ff] hover:text-[#131b2e]'
               }`}
             >
-              <Icon className={`w-4 h-4 transition-transform group-hover:scale-105 ${isActive ? 'text-[#C5A059]' : 'text-white/30'}`} />
-              <span className="text-[12px] uppercase tracking-[0.12em]">{item.label}</span>
+              <Icon className={`w-5 h-5 transition-transform group-hover:scale-105 ${isActive ? 'text-[#004ac6]' : 'text-[#8c94a5]'}`} />
+              <span className="text-[14px]">{item.label}</span>
             </button>
           );
         })}
       </nav>
 
       {/* Sidebar Footer Buttons */}
-      <div className="px-4 mt-auto space-y-5">
+      <div className="px-4 mt-auto space-y-4">
         {/* Create Project CTA */}
         <button
           id="btn-sidebar-new-project"
           onClick={onNewProject}
-          className="w-full bg-white hover:bg-white/95 text-black py-3 rounded-md text-[11px] uppercase tracking-[0.2em] font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.97] cursor-pointer"
+          className="w-full bg-[#004ac6] hover:bg-[#003ea8] text-white py-2.5 rounded-lg text-[13px] font-semibold flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.97]"
         >
-          <Plus className="w-3.5 h-3.5" />
+          <Plus className="w-4 h-4" />
           <span>New Project</span>
         </button>
 
         {/* User Card */}
-        <div className="flex items-center gap-3 px-3 border-t border-white/10 pt-5">
+        <div className="flex items-center gap-3 px-3 border-t border-[#e2e7ff] pt-4">
           <img
             src={HOTLINKS.admin}
             alt="User Admin Profile"
-            className="w-9 h-9 rounded-full border border-white/20 object-cover"
+            className="w-9 h-9 rounded-full border border-[#cbd5e7] shadow-sm object-cover"
             referrerPolicy="no-referrer"
           />
           <div className="flex flex-col min-w-0">
-            <span className="text-white text-[13px] font-serif italic truncate leading-tight">
+            <span className="text-[#131b2e] text-[12px] font-semibold truncate leading-tight">
               Alex Rivera
             </span>
-            <span className="text-white/30 text-[9px] uppercase font-bold tracking-[0.15em] leading-none mt-1">
+            <span className="text-[#8c94a5] text-[10px] uppercase font-bold tracking-wider leading-none mt-0.5">
               Admin
             </span>
           </div>

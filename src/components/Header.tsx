@@ -32,43 +32,43 @@ export default function Header({
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-[#050505] border-b border-white/10 flex justify-between items-center h-16 px-8 select-none">
+    <header className="sticky top-0 z-20 bg-white border-b border-[#e2e7ff] flex justify-between items-center h-16 px-8 select-none">
       {/* Search and Navigation */}
       <div className="flex items-center gap-6">
-        <span className="font-serif italic text-[18px] tracking-tight text-white">
+        <span className="font-sans text-[20px] font-bold text-[#131b2e]">
           ServiceFlow Pro
         </span>
-        <div className="h-6 w-[1px] bg-white/10 mx-2 hidden md:block"></div>
+        <div className="h-6 w-[1px] bg-[#c3c6d7] mx-2 hidden md:block"></div>
 
         {/* Navigation Tabs matches screenshot 2 & 3 */}
-        <nav className="flex items-center gap-6 text-[11px] uppercase tracking-[0.16em] font-medium h-full hidden lg:flex">
+        <nav className="flex items-center gap-6 text-[13px] font-semibold h-full hidden lg:flex">
           <button
             onClick={() => handleNavClick('dashboard')}
-            className={`cursor-pointer hover:text-white border-[#C5A059] h-16 flex items-center px-1 transition-all ${
-              activeTab === 'dashboard' ? 'text-[#C5A059] border-b-2 font-bold' : 'text-white/40'
+            className={`cursor-pointer hover:text-[#004ac6] border-[#004ac6] h-16 flex items-center px-1 transition-all ${
+              activeTab === 'dashboard' ? 'text-[#004ac6] border-b-2 font-bold' : 'text-[#505f76]'
             }`}
           >
             Overview
           </button>
           <button
             onClick={() => handleNavClick('directory')}
-            className={`cursor-pointer hover:text-white border-[#C5A059] h-16 flex items-center px-1 transition-all ${
-              activeTab === 'directory' || activeTab === 'inventory' ? 'text-[#C5A059] border-b-2 font-bold' : 'text-white/40'
+            className={`cursor-pointer hover:text-[#004ac6] border-[#004ac6] h-16 flex items-center px-1 transition-all ${
+              activeTab === 'directory' || activeTab === 'inventory' ? 'text-[#004ac6] border-b-2 font-bold' : 'text-[#505f76]'
             }`}
           >
             Directory
           </button>
           <button
             onClick={() => handleNavClick('construction')}
-            className={`cursor-pointer hover:text-white border-[#C5A059] h-16 flex items-center px-1 transition-all ${
-              activeTab === 'construction' ? 'text-[#C5A059] border-b-2 font-bold' : 'text-white/40'
+            className={`cursor-pointer hover:text-[#004ac6] border-[#004ac6] h-16 flex items-center px-1 transition-all ${
+              activeTab === 'construction' ? 'text-[#004ac6] border-b-2 font-bold' : 'text-[#505f76]'
             }`}
           >
             Issues
           </button>
           <button
             onClick={() => onOpenBulkModal()}
-            className="cursor-pointer text-white/40 hover:text-white h-16 flex items-center px-1 transition-all"
+            className="cursor-pointer text-[#505f76] hover:text-[#004ac6] h-16 flex items-center px-1 transition-all"
           >
             Workflow
           </button>
@@ -80,13 +80,13 @@ export default function Header({
         {/* Search Field on directory or inventory screens */}
         {(activeTab === 'directory' || activeTab === 'inventory') && (
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-white/40 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#737686] w-4 h-4" />
             <input
               type="text"
               placeholder="Search items..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-4 py-1.5 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20 text-[13px] w-[220px] focus:w-[260px] transition-all text-white placeholder-white/30"
+              className="pl-9 pr-4 py-1.5 bg-[#f2f3ff] border border-[#c3c6d7] rounded-lg focus:outline-none focus:border-[#004ac6] focus:ring-2 focus:ring-[#004ac6]/15 text-[13px] w-[220px] focus:w-[260px] transition-all"
             />
           </div>
         )}
@@ -97,13 +97,13 @@ export default function Header({
             <>
               <button
                 onClick={onAddNewItem}
-                className="px-4 py-1.5 border border-white/20 hover:bg-white/5 text-white/80 rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-1.5 border border-[#c3c6d7] hover:bg-[#f2f3ff] text-[#505f76] rounded-lg text-[12px] font-semibold transition-all active:scale-95"
               >
                 Add New
               </button>
               <button
                 onClick={onOpenBulkModal}
-                className="px-4 py-1.5 bg-[#C5A059] hover:bg-[#C5A059]/90 text-black rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all active:scale-95 flex items-center gap-1 cursor-pointer"
+                className="px-4 py-1.5 bg-[#004ac6] hover:bg-[#003ea8] text-white rounded-lg text-[12px] font-semibold hover:shadow-sm transition-all active:scale-95 flex items-center gap-1"
               >
                 Issue Items
               </button>
@@ -112,15 +112,15 @@ export default function Header({
             <>
               <button
                 onClick={onOpenBulkModal}
-                className="px-4 py-1.5 border border-white/20 hover:bg-white/5 text-white/80 rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all active:scale-95 cursor-pointer"
+                className="px-4 py-1.5 border border-[#c3c6d7] hover:bg-[#f2f3ff] text-[#131b2e] rounded-lg text-[12px] font-semibold transition-all active:scale-95"
               >
                 Bulk Issue
               </button>
               <button
                 onClick={onAddNewItem}
-                className="px-4 py-1.5 bg-[#C5A059] hover:bg-[#C5A059]/90 text-black rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all active:scale-95 flex items-center gap-1 cursor-pointer"
+                className="px-4 py-1.5 bg-[#004ac6] hover:bg-[#003ea8] text-white rounded-lg text-[12px] font-semibold hover:shadow-sm transition-all active:scale-95 flex items-center gap-1"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4 h-4" />
                 Add New Item
               </button>
             </>
@@ -128,13 +128,13 @@ export default function Header({
             <>
               <button
                 onClick={onOpenBulkModal}
-                className="px-4 py-1.5 bg-white/5 border border-white/10 text-[#C5A059] hover:bg-white/10 rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all cursor-pointer"
+                className="px-4 py-1.5 bg-[#f2f3ff] text-[#004ac6] hover:bg-[#eaedff] rounded-lg text-[12px] font-semibold transition-all"
               >
                 Issue Items
               </button>
               <button
                 onClick={onAddNewItem}
-                className="px-4 py-1.5 bg-[#C5A059] hover:bg-[#C5A059]/90 text-black rounded-lg text-[10px] uppercase tracking-wider font-bold transition-all cursor-pointer"
+                className="px-4 py-1.5 bg-[#004ac6] hover:bg-[#003ea8] text-white rounded-lg text-[12px] font-semibold hover:shadow-sm transition-all"
               >
                 Add New
               </button>
@@ -142,30 +142,30 @@ export default function Header({
           )}
         </div>
 
-        <div className="h-6 w-[1px] bg-white/10 mx-1"></div>
+        <div className="h-6 w-[1px] bg-[#c3c6d7] mx-1"></div>
 
         {/* Notifications Button */}
         <div className="relative">
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 text-white/60 hover:bg-white/5 hover:text-white rounded-full transition-colors relative cursor-pointer"
+            className="p-2 text-[#505f76] hover:bg-[#f2f3ff] hover:text-[#004ac6] rounded-full transition-colors relative cursor-pointer"
           >
             <Bell className="w-5 h-5" />
-            <span className="absolute top-2 right-2 w-2 h-2 bg-[#ba1a1a] rounded-full border-2 border-[#050505]"></span>
+            <span className="absolute top-2 right-2 w-2 h-2 bg-[#ba1a1a] rounded-full border-2 border-white"></span>
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-72 bg-[#111111] rounded-xl border border-white/10 shadow-2xl overflow-hidden z-50">
-              <div className="px-4 py-2.5 bg-white/5 border-b border-white/10 flex justify-between items-center font-serif italic text-[14px] text-white">
+            <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl border border-[#cbd5e7] shadow-xl overflow-hidden z-50">
+              <div className="px-4 py-2.5 bg-[#f2f3ff] border-b border-[#cbd5e7] flex justify-between items-center font-semibold text-[13px] text-[#131b2e]">
                 <span>Log Notifications</span>
-                <span className="text-[10px] uppercase tracking-widest text-[#C5A059] bg-[#C5A059]/10 rounded px-2 py-0.5 font-sans font-bold">3 Alerts</span>
+                <span className="text-[11px] text-[#004ac6] bg-white rounded px-1.5 py-0.5">3 Alerts</span>
               </div>
-              <div className="divide-y divide-white/5">
+              <div className="divide-y divide-[#f0f0f5]">
                 {notifications.map((n, idx) => (
-                  <div key={idx} className="p-3.5 text-[12px] hover:bg-white/5 transition-colors">
-                    <p className="font-semibold text-white">{n.title}</p>
-                    <p className="text-white/60 mt-1">{n.desc}</p>
-                    <p className="text-right text-[10px] text-white/40 mt-1">{n.time}</p>
+                  <div key={idx} className="p-3 text-[12px] hover:bg-slate-50 transition-colors">
+                    <p className="font-semibold text-[#131b2e]">{n.title}</p>
+                    <p className="text-[#505f76] mt-0.5">{n.desc}</p>
+                    <p className="text-right text-[10px] text-[#8c94a5] mt-1">{n.time}</p>
                   </div>
                 ))}
               </div>
@@ -177,7 +177,7 @@ export default function Header({
         <img
           src={HOTLINKS.mainUser}
           alt="Professional headshot profile of executive"
-          className="w-8 h-8 rounded-full border border-white/20 bg-white/5 object-cover"
+          className="w-8 h-8 rounded-full border border-[#cbd5e7] bg-[#eaedff] object-cover"
           referrerPolicy="no-referrer"
         />
       </div>

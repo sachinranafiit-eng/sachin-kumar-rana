@@ -167,41 +167,41 @@ export default function DirectoryView({
   const getCategoryClass = (cat: Category) => {
     switch (cat) {
       case 'FASTENERS':
-        return 'bg-[#C5A059]/10 text-[#C5A059] border-white/10';
+        return 'bg-blue-50 text-blue-700 border-blue-105';
       case 'MACHINERY':
-        return 'bg-amber-400/10 text-amber-400 border border-amber-400/20';
+        return 'bg-amber-50 text-amber-700 border-amber-105';
       case 'ELECTRICAL':
-        return 'bg-orange-400/10 text-orange-400 border border-orange-400/20';
+        return 'bg-[#ffede6] text-[#7d2d00] border-orange-105';
       case 'MATERIALS':
-        return 'bg-indigo-400/10 text-indigo-400 border border-indigo-400/20';
+        return 'bg-[#e2e7ff] text-[#004ac6] border-indigo-105';
       case 'TELECOM':
-        return 'bg-purple-400/10 text-purple-400 border border-purple-400/20';
+        return 'bg-purple-50 text-purple-700 border-purple-105';
       default:
-        return 'bg-white/5 text-white/70 border border-white/10';
+        return 'bg-slate-50 text-slate-700';
     }
   };
 
   // Style helper for visual slider bar
   const getSliderBg = (status: ItemStatus) => {
-    if (status === 'LOW STOCK') return 'bg-red-450';
-    if (status === 'OUT OF STOCK') return 'bg-white/15';
-    if (status === 'ORDERED') return 'bg-indigo-400';
-    return 'bg-[#C5A059]';
+    if (status === 'LOW STOCK') return 'bg-[#ba1a1a]';
+    if (status === 'OUT OF STOCK') return 'bg-slate-350';
+    if (status === 'ORDERED') return 'bg-[#2563eb]';
+    return 'bg-[#004ac6]';
   };
 
   // Style helper for status badge
   const getStatusBadge = (status: ItemStatus) => {
     switch (status) {
       case 'IN STOCK':
-        return 'bg-emerald-500/12 text-emerald-400 border border-emerald-500/15';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200';
       case 'LOW STOCK':
-        return 'bg-red-500/12 text-red-400 border border-red-500/15';
+        return 'bg-[#ffdad6] text-[#ba1a1a] border-red-200';
       case 'ORDERED':
-        return 'bg-blue-500/12 text-blue-400 border border-blue-500/15';
+        return 'bg-[#eaedff] text-[#2563eb] border-blue-200';
       case 'OUT OF STOCK':
-        return 'bg-zinc-800 text-zinc-400 border border-zinc-700';
+        return 'bg-slate-100 text-slate-500 border-slate-300';
       default:
-        return 'bg-white/5 text-white/50 border border-white/10';
+        return 'bg-slate-50 text-slate-700';
     }
   };
 
@@ -210,30 +210,30 @@ export default function DirectoryView({
       {/* Filters Navigation Panel row */}
       <div className="flex flex-wrap items-center justify-between gap-4 select-none font-sans">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-bold text-white/40 uppercase tracking-[0.1em] mr-2">
+          <span className="text-[12px] font-bold text-[#8c94a5] uppercase tracking-wider mr-2">
             Filter by:
           </span>
 
           {/* Filter 1: All Items */}
           <button
             onClick={() => setActiveFilter('ALL')}
-            className={`px-3.5 py-1.5 cursor-pointer rounded-full text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 border transition-all ${
+            className={`px-3 py-1 cursor-pointer rounded-full text-[12px] font-semibold flex items-center gap-1.5 border transition-all ${
               activeFilter === 'ALL'
-                ? 'bg-[#C5A059] text-black border-transparent shadow-md'
-                : 'bg-transparent border-white/20 text-white/70 hover:border-white/40'
+                ? 'bg-[#2563eb] text-white border-transparent shadow-xs'
+                : 'bg-white border-[#c3c6d7] text-[#505f76] hover:border-slate-400'
             }`}
           >
             <span>All Items</span>
-            {activeFilter === 'ALL' && <X className="w-3.5 h-3.5 text-black" />}
+            {activeFilter === 'ALL' && <X className="w-3.5 h-3.5 text-white/80" />}
           </button>
 
           {/* Filter 2: Low Stock */}
           <button
             onClick={() => setActiveFilter('LOW')}
-            className={`px-3.5 py-1.5 cursor-pointer rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all ${
+            className={`px-3 py-1 cursor-pointer rounded-full text-[12px] font-semibold border transition-all ${
               activeFilter === 'LOW'
-                ? 'bg-[#C5A059] text-black border-transparent shadow-md'
-                : 'bg-transparent border-white/20 text-white/70 hover:border-white/40'
+                ? 'bg-[#2563eb] text-white border-transparent shadow-xs'
+                : 'bg-white border-[#c3c6d7] text-[#505f76] hover:border-slate-400'
             }`}
           >
             Low Stock
@@ -242,10 +242,10 @@ export default function DirectoryView({
           {/* Filter 3: Electrical */}
           <button
             onClick={() => setActiveFilter('ELECTRICAL')}
-            className={`px-3.5 py-1.5 cursor-pointer rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all ${
+            className={`px-3 py-1 cursor-pointer rounded-full text-[12px] font-semibold border transition-all ${
               activeFilter === 'ELECTRICAL'
-                ? 'bg-[#C5A059] text-black border-transparent shadow-md'
-                : 'bg-transparent border-white/20 text-white/70 hover:border-white/40'
+                ? 'bg-[#2563eb] text-white border-transparent shadow-xs'
+                : 'bg-white border-[#c3c6d7] text-[#505f76] hover:border-slate-400'
             }`}
           >
             Electrical
@@ -254,10 +254,10 @@ export default function DirectoryView({
           {/* Filter 4: Fasteners */}
           <button
             onClick={() => setActiveFilter('FASTENERS')}
-            className={`px-3.5 py-1.5 cursor-pointer rounded-full text-[11px] font-bold uppercase tracking-wider border transition-all ${
+            className={`px-3 py-1 cursor-pointer rounded-full text-[12px] font-semibold border transition-all ${
               activeFilter === 'FASTENERS'
-                ? 'bg-[#C5A059] text-black border-transparent shadow-md'
-                : 'bg-transparent border-white/20 text-white/70 hover:border-white/40'
+                ? 'bg-[#2563eb] text-white border-transparent shadow-xs'
+                : 'bg-white border-[#c3c6d7] text-[#505f76] hover:border-slate-400'
             }`}
           >
             Fasteners
@@ -270,40 +270,40 @@ export default function DirectoryView({
               setActiveFilter('ALL');
               showToast('Restricted filter layers restored!');
             }}
-            className="p-1.5 bg-transparent border border-white/20 text-white/70 rounded-full hover:bg-white/5 hover:text-white transition-all cursor-pointer"
+            className="p-1.5 bg-white border border-[#c3c6d7] text-[#505f76] rounded-full hover:bg-slate-50 hover:text-[#004ac6] transition-all cursor-pointer"
           >
             <Filter className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Counter and export action */}
-        <div className="flex items-center gap-3 text-white/40 text-[13px]">
+        <div className="flex items-center gap-3 text-[#505f76] text-[13px]">
           <span>
-            Showing <b className="text-[#C5A059] font-serif italic">{filteredItems.length}</b> of{' '}
-            <b className="text-[#C5A059] font-serif italic">{items.length}</b> catalog items
+            Showing <b className="text-[#131b2e]">{filteredItems.length}</b> of{' '}
+            <b className="text-[#131b2e]">{items.length}</b> catalog items
           </span>
-          <div className="h-4 w-[1px] bg-white/10"></div>
+          <div className="h-4 w-[1px] bg-[#c3c6d7]"></div>
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-1.5 text-white/70 hover:text-[#C5A059] transition-colors cursor-pointer font-serif italic text-sm tracking-wide"
+            className="flex items-center gap-1 hover:text-[#004ac6] transition-colors cursor-pointer font-semibold"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4.5 h-4.5" />
             Export CSV
           </button>
         </div>
       </div>
 
       {/* Main Table Card */}
-      <div className="bg-[#111111] border border-white/10 rounded-xl overflow-hidden shadow-sm flex flex-col">
+      <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-white/[0.02] border-b border-white/10 text-white/40 text-[10px] font-bold uppercase tracking-wider select-none">
+            <tr className="bg-slate-50/70 border-b border-slate-200 text-[#505f76] text-[12px] font-bold uppercase tracking-wider select-none">
               <th className="px-5 py-4 w-12 text-center">
                 <input
                   type="checkbox"
                   checked={isAllPaginatedSelected}
                   onChange={(e) => handleSelectAllToggle(e.target.checked)}
-                  className="rounded border-white/20 text-[#C5A059] focus:ring-[#C5A059] h-4.5 w-4.5 cursor-pointer bg-transparent"
+                  className="rounded border-slate-300 text-[#004ac6] focus:ring-[#004ac6] h-4.5 w-4.5 cursor-pointer"
                 />
               </th>
               <th className="px-5 py-4 w-28">Item ID</th>
@@ -316,7 +316,7 @@ export default function DirectoryView({
               <th className="px-5 py-4 w-12"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5 text-[13px]">
+          <tbody className="divide-y divide-slate-100 text-[13px]">
             {paginatedItems.map((item) => {
               const isSelected = selectedIds.includes(item.id);
               // Calculate percent fill
@@ -328,8 +328,8 @@ export default function DirectoryView({
               return (
                 <tr
                   key={item.id}
-                  className={`group transition-all hover:bg-white/5 cursor-pointer ${
-                    isSelected ? 'bg-[#C5A059]/15 hover:bg-[#C5A059]/20 font-medium' : ''
+                  className={`group transition-all hover:bg-slate-50/50 cursor-pointer ${
+                    isSelected ? 'bg-indigo-50/60 hover:bg-indigo-50/80 font-medium' : ''
                   }`}
                   onClick={(e) => {
                     // Ignore clicks on input triggers or interactive actions
@@ -345,26 +345,26 @@ export default function DirectoryView({
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => handleRowCheckboxToggle(item.id)}
-                      className="rounded border-white/20 text-[#C5A059] focus:ring-[#C5A059] h-4.5 w-4.5 cursor-pointer bg-transparent"
+                      className="rounded border-slate-300 text-[#004ac6] focus:ring-[#004ac6] h-4.5 w-4.5 cursor-pointer"
                     />
                   </td>
 
                   {/* Item Identifier #INV */}
-                  <td className="px-5 py-4 font-mono text-[11px] text-white/40">
+                  <td className="px-5 py-4 font-mono text-[12px] text-[#505f76]">
                     {item.id}
                   </td>
 
                   {/* Name */}
                   <td className="px-5 py-4">
-                    <span className="text-white font-sans text-sm font-semibold block leading-snug">
-                       {item.name}
+                    <span className="text-[#131b2e] font-semibold block leading-snug">
+                      {item.name}
                     </span>
                   </td>
 
                   {/* Category Pill tag */}
                   <td className="px-5 py-4">
                     <span
-                      className={`px-3 py-1 border rounded-md text-[10px] font-bold uppercase tracking-tight ${getCategoryClass(
+                      className={`px-3 py-1 border rounded-md text-[11px] font-bold uppercase tracking-tight ${getCategoryClass(
                         item.category
                       )}`}
                     >
@@ -376,21 +376,21 @@ export default function DirectoryView({
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       {/* Linear progression background slider */}
-                      <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden hidden xs:block">
+                      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden hidden xs:block">
                         <div
                           className={`h-full rounded-full ${getSliderBg(item.status)}`}
                           style={{ width: `${percent}%` }}
                         />
                       </div>
                       <span
-                        className={`font-semibold font-sans whitespace-nowrap min-w-[50px] text-right text-xs ${
+                        className={`font-semibold font-sans whitespace-nowrap min-w-[50px] text-right ${
                           item.status === 'LOW STOCK' || item.status === 'OUT OF STOCK'
-                            ? 'text-red-400 font-bold font-mono'
-                            : 'text-white/80'
+                            ? 'text-[#ba1a1a]'
+                            : 'text-[#131b2e]'
                         }`}
                       >
                         {item.stockLevel.toLocaleString()}{' '}
-                        <span className="text-white/40 font-normal text-[11px]">
+                        <span className="text-[#8c94a5] font-normal text-[11px]">
                           {item.unit}
                         </span>
                       </span>
@@ -398,19 +398,19 @@ export default function DirectoryView({
                   </td>
 
                   {/* Price */}
-                  <td className="px-5 py-4 text-right font-mono text-white font-bold">
+                  <td className="px-5 py-4 text-right font-mono text-[#131b2e] font-bold">
                     ${item.unitPrice.toLocaleString('en-US', { minimumFractionDigits: 2 })}
                   </td>
 
                   {/* Time */}
-                  <td className="px-5 py-4 text-white/40 font-serif italic text-[11.5px]">
+                  <td className="px-5 py-4 text-[#505f76] text-[12px]">
                     {item.lastUpdated}
                   </td>
 
                   {/* Badged status */}
                   <td className="px-5 py-4 text-center">
                     <span
-                      className={`inline-block px-2.5 py-1 rounded text-[11px] font-bold uppercase border tracking-wider ${getStatusBadge(
+                      className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase border tracking-wider ${getStatusBadge(
                         item.status
                       )}`}
                     >
@@ -423,14 +423,14 @@ export default function DirectoryView({
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity flex justify-end gap-1">
                       <button
                         onClick={() => handleAdjustStock(item.id, item.stockLevel)}
-                        className="p-1 text-white/40 hover:text-[#C5A059] hover:bg-white/5 rounded cursor-pointer"
+                        className="p-1 text-slate-400 hover:text-[#004ac6] hover:bg-slate-100 rounded cursor-pointer"
                         title="Adjust Stock Level"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteItem(item.id, item.name)}
-                        className="p-1 text-white/40 hover:text-red-500 hover:bg-white/5 rounded cursor-pointer"
+                        className="p-1 text-slate-400 hover:text-red-600 hover:bg-slate-100 rounded cursor-pointer"
                         title="Delete Item"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -443,8 +443,8 @@ export default function DirectoryView({
 
             {paginatedItems.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-5 py-16 text-center text-white/50 text-sm">
-                  <Package className="w-12 h-12 text-[#C5A059]/40 mx-auto mb-3" />
+                <td colSpan={9} className="px-5 py-16 text-center text-[#505f76] text-sm">
+                  <Package className="w-12 h-12 text-[#cbd5e7] mx-auto mb-3" />
                   No matching inventory records found for details requested.
                 </td>
               </tr>
@@ -453,18 +453,18 @@ export default function DirectoryView({
         </table>
 
         {/* Navigation Pagination panel */}
-        <div className="px-5 py-3.5 border-t border-white/10 bg-[#161616] flex items-center justify-between select-none">
-          <div className="text-[12px] text-white/40 font-medium">
-            Page <b className="text-white font-serif italic">{currentPage}</b> of{' '}
-            <b className="text-white font-serif italic">{totalPages}</b> ( {filteredItems.length} total elements )
+        <div className="px-5 py-3.5 border-t border-slate-200 bg-slate-50/70 flex items-center justify-between select-none">
+          <div className="text-[12px] text-[#505f76] font-medium">
+            Page <b className="text-[#131b2e]">{currentPage}</b> of{' '}
+            <b className="text-[#131b2e]">{totalPages}</b> ( {filteredItems.length} total elements )
           </div>
 
-          <div className="flex items-center gap-1.5 text-[13px] font-semibold text-white/50">
+          <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#505f76]">
             {/* Prev */}
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1}
-              className="p-1.5 text-white/50 hover:bg-white/5 hover:text-[#C5A059] rounded disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="p-1.5 text-[#505f76] hover:bg-slate-250 hover:text-[#004ac6] rounded disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -476,8 +476,8 @@ export default function DirectoryView({
                 onClick={() => setCurrentPage(idx)}
                 className={`w-7.5 h-7.5 rounded text-[12.5px] cursor-pointer transition-colors ${
                   currentPage === idx
-                    ? 'bg-[#C5A059] text-black font-extrabold shadow-md'
-                    : 'hover:bg-white/5 text-white/50'
+                    ? 'bg-[#2563eb] text-white font-bold font-sans shadow-xs'
+                    : 'hover:bg-slate-200 text-[#505f76]'
                 }`}
               >
                 {idx}
@@ -488,7 +488,7 @@ export default function DirectoryView({
             <button
               onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages}
-              className="p-1.5 text-white/50 hover:bg-white/5 hover:text-[#C5A059] text-bold rounded disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
+              className="p-1.5 text-[#505f76] hover:bg-slate-250 hover:text-[#004ac6] text-bold rounded disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -504,20 +504,20 @@ export default function DirectoryView({
             animate={{ y: 0, opacity: 1, x: '-50%' }}
             exit={{ y: 80, opacity: 0, x: '-50%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#151515] border border-white/15 text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-8 z-40 ring-4 ring-white/5 backdrop-blur-md"
+            className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#283044] text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-8 z-40 ring-4 ring-white/10 backdrop-blur-md"
           >
             <div className="flex items-center gap-3 select-none">
-              <span className="bg-[#C5A059] px-3.5 py-1 rounded-full text-[12px] font-extrabold shadow-sm font-mono text-black">
+              <span className="bg-[#004ac6] px-3.5 py-1 rounded-full text-[12px] font-extrabold shadow-sm font-mono text-white">
                 {selectedIds.length}
               </span>
-              <span className="text-[13.5px] font-serif italic text-white/80">
+              <span className="text-[13.5px] font-semibold text-slate-100">
                 Items selected
               </span>
             </div>
 
-            <div className="h-6 w-[1px] bg-white/10"></div>
+            <div className="h-6 w-[1px] bg-slate-500"></div>
 
-            <div className="flex items-center gap-5 text-[10px] uppercase font-bold tracking-wider">
+            <div className="flex items-center gap-5 text-[12.5px] font-semibold">
               {/* Trigger the spreadsheet with prefilled checkbox details! */}
               <button
                 onClick={() => {
@@ -525,9 +525,9 @@ export default function DirectoryView({
                   onOpenBulkModalPrefiltered(targetItems);
                   setSelectedIds([]);
                 }}
-                className="flex items-center gap-1.5 text-white/95 hover:text-[#C5A059] transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 text-slate-100 hover:text-[#ffdbcd] transition-colors cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" />
                 Issue Items
               </button>
 
@@ -536,27 +536,27 @@ export default function DirectoryView({
                   handleExportCSV();
                   setSelectedIds([]);
                 }}
-                className="flex items-center gap-1.5 text-white/95 hover:text-emerald-400 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 text-slate-100 hover:text-emerald-300 transition-colors cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-4 h-4" />
                 Export
               </button>
 
               <button
                 onClick={handleDeleteSelected}
-                className="flex items-center gap-1.5 text-red-400 hover:text-red-500 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 text-red-300 hover:text-red-400 transition-colors cursor-pointer"
               >
-                <Trash2 className="w-3.5 h-3.5" />
+                <Trash2 className="w-4 h-4" />
                 Delete
               </button>
             </div>
 
             <button
               onClick={() => setSelectedIds([])}
-              className="ml-4 p-1 rounded-full hover:bg-white/5 text-white/40 hover:text-[#C5A059] transition-colors cursor-pointer"
+              className="ml-4 p-1 rounded-full hover:bg-white/10 text-slate-350 hover:text-white transition-colors cursor-pointer"
               title="Clear Selection"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </motion.div>
         )}

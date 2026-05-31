@@ -95,10 +95,10 @@ export default function ConstructionView({
       {/* Top action header bar from image 2 */}
       <div className="flex justify-between items-end">
         <div>
-          <h2 className="font-serif italic text-2xl tracking-normal text-white">
+          <h2 className="font-sans text-2xl font-semibold tracking-tight text-[#131b2e]">
             Construction Service: Items &amp; Logistics
           </h2>
-          <p className="text-white/60 text-[13.5px] mt-1">
+          <p className="text-[#505f76] text-[14px] mt-0.5">
             Managing active structural issues and material procurement for Phase 4.
           </p>
         </div>
@@ -112,24 +112,24 @@ export default function ConstructionView({
               ]);
               showToast('Synthesized new site issue reporting!');
             }}
-            className="bg-transparent border border-white/20 text-white px-4 py-2 rounded-lg text-[11px] uppercase tracking-wider font-semibold hover:bg-white/5 flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="bg-white border border-[#c3c6d7] text-[#131b2e] px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-slate-50 flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-white/50" />
+            <Plus className="w-4 h-4 text-[#737686]" />
             Report Issue
           </button>
           
           <button
             onClick={handleBulkApprove}
             disabled={isProcessingBulk || selectedCardIds.length === 0}
-            className={`px-4 py-2 rounded-lg text-[11px] uppercase tracking-wider font-bold flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer ${
+            className={`px-4 py-2 rounded-lg text-[13px] font-semibold flex items-center gap-2 transition-all shadow-sm active:scale-95 cursor-pointer ${
               selectedCardIds.length > 0
-                ? 'bg-[#C5A059] hover:bg-[#C5A059]/90 text-black'
-                : 'bg-white/5 text-white/25 border border-white/5 cursor-not-allowed'
+                ? 'bg-[#004ac6] hover:bg-[#003ea8] text-white'
+                : 'bg-slate-150 text-slate-400 border border-slate-200 cursor-not-allowed'
             }`}
           >
             {isProcessingBulk ? (
               <>
-                <svg className="animate-spin h-3.5 w-3.5 text-black" fill="none" viewBox="0 0 24 24">
+                <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
@@ -137,7 +137,7 @@ export default function ConstructionView({
               </>
             ) : (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-4 h-4" />
                 Bulk Approve ({selectedCardIds.length})
               </>
             )}
@@ -149,13 +149,13 @@ export default function ConstructionView({
       <div className="grid grid-cols-12 gap-6">
         {/* Left column: Open issues (8 Columns) */}
         <div className="col-span-12 lg:col-span-8 flex flex-col">
-          <div className="bg-[#111111] border border-white/10 rounded-xl overflow-hidden shadow-sm flex-1">
-            <div className="px-5 py-4 border-b border-white/10 bg-[#181818] flex justify-between items-center select-none">
-              <h3 className="font-serif italic text-[15px] text-white flex items-center gap-2">
-                <AlertTriangle className="w-4.5 h-4.5 text-red-400" />
+          <div className="bg-white border border-[#c3c6d7] rounded-xl overflow-hidden shadow-sm flex-1">
+            <div className="px-5 py-4 border-b border-[#e2e7ff] bg-[#faf8ff] flex justify-between items-center select-none">
+              <h3 className="text-[14.5px] font-bold text-[#131b2e] flex items-center gap-2">
+                <AlertTriangle className="w-4.5 h-4.5 text-[#ba1a1a]" />
                 Open Issues
               </h3>
-              <span className="bg-red-500/10 text-red-400 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 border border-red-500/10 rounded">
+              <span className="bg-[#ba1a1a] text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full">
                 {issues.length} Pending
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function ConstructionView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-white/[0.02] border-b border-white/10 text-[10px] font-bold uppercase tracking-wider text-white/40 select-none">
+                  <tr className="bg-slate-50/70 border-b border-[#e2e7ff] text-[12px] font-bold uppercase tracking-wider text-[#505f76] select-none">
                     <th className="px-5 py-3.5 w-24">Issue ID</th>
                     <th className="px-5 py-3.5">Subject</th>
                     <th className="px-5 py-3.5">Location</th>
@@ -171,12 +171,12 @@ export default function ConstructionView({
                     <th className="px-5 py-3.5 w-16 text-right"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-[#f0f2ff]">
                   <AnimatePresence initial={false}>
                     {issues.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="px-5 py-12 text-center text-white/50 text-sm">
-                          <CheckCircle2 className="w-8 h-8 text-[#C5A059] mx-auto mb-2" />
+                        <td colSpan={5} className="px-5 py-12 text-center text-[#505f76] text-sm">
+                          <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto mb-2" />
                           No pending site issues reported. Everything is performing within specs!
                         </td>
                       </tr>
@@ -186,25 +186,25 @@ export default function ConstructionView({
                           key={iss.id}
                           initial={{ opacity: 1 }}
                           exit={{ opacity: 0, x: -15, height: 0 }}
-                          className="hover:bg-white/5 transition-colors group relative"
+                          className="hover:bg-[#f2f3ff]/40 transition-colors group relative"
                         >
                           {/* ID string with Monospace font */}
-                          <td className="px-5 py-4 font-mono text-[11px] text-white/40">
+                          <td className="px-5 py-4 font-mono text-[12px] text-[#505f76]">
                             {iss.id}
                           </td>
 
                           {/* Subject details */}
                           <td className="px-5 py-4">
-                            <p className="text-[13.5px] font-semibold text-white/90">
+                            <p className="text-[14px] font-semibold text-[#131b2e]">
                               {iss.subject}
                             </p>
-                            <span className="text-[11px] text-white/40 mt-1 block">
-                              Reported by: <span className="font-semibold text-[#C5A059]">{iss.reportedBy}</span>
+                            <span className="text-[11px] text-[#8c94a5] mt-0.5 block">
+                              Reported by: <span className="font-semibold">{iss.reportedBy}</span>
                             </span>
                           </td>
 
                           {/* Location details */}
-                          <td className="px-5 py-4 text-[13px] text-white/60">
+                          <td className="px-5 py-4 text-[13px] text-[#505f76]">
                             {iss.location}
                           </td>
 
@@ -213,17 +213,17 @@ export default function ConstructionView({
                             <select
                               value={iss.priority}
                               onChange={(e) => handleIssuePriorityChange(iss.id, e.target.value as any)}
-                              className={`text-[10px] font-bold px-3 py-1 bg-zinc-900 border border-white/10 rounded cursor-pointer transition-all ${
+                              className={`text-[11px] font-extrabold px-3 py-1 cursor-pointer rounded border-none focus:ring-2 focus:ring-offset-1 transition-all ${
                                 iss.priority === 'CRITICAL'
-                                  ? 'text-red-400 bg-red-450/10 border-red-400/20'
+                                  ? 'bg-[#ffdad6] text-[#ba1a1a] focus:ring-[#ba1a1a]'
                                   : iss.priority === 'HIGH'
-                                  ? 'text-amber-400 bg-amber-450/10 border-amber-400/20'
-                                  : 'text-[#C5A059] bg-[#C5A059]/10 border-[#C5A059]/20'
+                                  ? 'bg-[#ffdbcd] text-[#943700] focus:ring-[#943700]'
+                                  : 'bg-[#d0e1fb] text-[#004ac6] focus:ring-[#004ac6]'
                               }`}
                             >
-                              <option value="CRITICAL" className="bg-[#111] text-white">CRITICAL</option>
-                              <option value="HIGH" className="bg-[#111] text-white">HIGH</option>
-                              <option value="MEDIUM" className="bg-[#111] text-white">MEDIUM</option>
+                              <option value="CRITICAL">CRITICAL</option>
+                              <option value="HIGH">HIGH</option>
+                              <option value="MEDIUM">MEDIUM</option>
                             </select>
                           </td>
 
@@ -232,7 +232,7 @@ export default function ConstructionView({
                             <button
                               aria-label="More actions"
                               onClick={() => setSelectedIssueMenu(selectedIssueMenu === iss.id ? null : iss.id)}
-                              className="text-white/40 hover:text-[#C5A059] p-1 rounded-full hover:bg-white/5 transition-colors cursor-pointer"
+                              className="text-[#8c94a5] hover:text-[#004ac6] p-1 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
                             >
                               <MoreVertical className="w-4 h-4" />
                             </button>
@@ -244,12 +244,12 @@ export default function ConstructionView({
                                   className="fixed inset-0 z-30"
                                   onClick={() => setSelectedIssueMenu(null)}
                                 />
-                                <div className="absolute right-5 mt-1 w-36 bg-[#151515] rounded-lg border border-white/10 shadow-2xl py-1.5 z-40 text-left">
+                                <div className="absolute right-5 mt-1 w-36 bg-white rounded-lg border border-[#cbd5e7] hover:shadow-xl shadow-lg py-1.5 z-40 text-left">
                                   <button
                                     onClick={() => handleResolveIssue(iss.id, iss.subject)}
-                                    className="w-full text-left px-3 py-2 hover:bg-white/5 hover:text-[#C5A059] text-[11px] uppercase tracking-wide font-semibold text-white flex items-center gap-2 cursor-pointer"
+                                    className="w-full text-left px-3 py-1.5 hover:bg-slate-55 hover:text-[#004ac6] text-[12px] font-semibold text-slate-700 flex items-center gap-2 cursor-pointer"
                                   >
-                                    <Check className="w-3.5 h-3.5 text-[#C5A059]" />
+                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
                                     Mark Resolved
                                   </button>
                                   <button
@@ -257,9 +257,9 @@ export default function ConstructionView({
                                       showToast(`Dispatch signal sent for issue ${iss.id}`);
                                       setSelectedIssueMenu(null);
                                     }}
-                                    className="w-full text-left px-3 py-2 hover:bg-white/5 hover:text-white text-[11px] uppercase tracking-wide text-white/70 flex items-center gap-2 cursor-pointer"
+                                    className="w-full text-left px-3 py-1.5 hover:bg-slate-55 text-[12px] text-slate-705 flex items-center gap-2 cursor-pointer"
                                   >
-                                    <Users2 className="w-3.5 h-3.5 text-white/30" />
+                                    <Users2 className="w-3.5 h-3.5 text-slate-400" />
                                     Dispatch Crew
                                   </button>
                                 </div>
@@ -278,13 +278,13 @@ export default function ConstructionView({
 
         {/* Right column: Pending Procurement (4 Columns) */}
         <div className="col-span-12 lg:col-span-4 flex flex-col">
-          <div className="bg-[#111111] border border-white/10 rounded-xl p-5 shadow-sm flex flex-col flex-1 h-full">
+          <div className="bg-white border border-[#c3c6d7] rounded-xl p-5 shadow-sm flex flex-col flex-1 h-full">
             <div className="flex justify-between items-center mb-5 select-none">
-              <h3 className="font-serif italic text-[15px] text-white flex items-center gap-2">
+              <h3 className="text-[14.5px] font-bold text-[#131b2e] flex items-center gap-2">
                 <ShoppingCartIcon text="shopping_cart" />
                 Pending Procurement
               </h3>
-              <span className="text-[10px] uppercase tracking-wider font-bold text-[#C5A059] bg-[#C5A059]/10 px-2.5 py-1 rounded">
+              <span className="text-[11px] font-bold text-[#004ac6] bg-[#eaedff] px-2 py-0.5 rounded">
                 Active Orders
               </span>
             </div>
@@ -292,8 +292,8 @@ export default function ConstructionView({
             <div className="space-y-4 flex-1">
               <AnimatePresence initial={false}>
                 {procurements.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center py-12 text-white/40 text-xs">
-                    <CheckCircle2 className="w-10 h-10 text-[#C5A059] mb-2" />
+                  <div className="h-full flex flex-col items-center justify-center text-center py-12 text-[#505f76] text-xs">
+                    <CheckCircle2 className="w-10 h-10 text-emerald-500 mb-2" />
                     All pending purchases are approved and reconciled. Great work!
                   </div>
                 ) : (
@@ -305,19 +305,19 @@ export default function ConstructionView({
                         initial={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
-                        className={`p-4 rounded-xl border transition-all duration-15 select-none ${
+                        className={`p-4 rounded-xl border transition-all duration-150 select-none ${
                           isSelected
-                            ? 'border-[#C5A059] bg-[#C5A059]/15 shadow-md ring-2 ring-[#C5A059]/10'
-                            : 'bg-[#151515] border-white/10 hover:border-[#C5A059]/30'
+                            ? 'border-[#004ac6] bg-[#f2f3ff] shadow-md ring-2 ring-[#004ac6]/10'
+                            : 'bg-white border-[#c3c6d7] hover:border-slate-400 hover:shadow-xs'
                         }`}
                       >
                         {/* Top info and checkbox */}
                         <div className="flex justify-between items-start mb-2.5">
                           <span
-                            className={`text-[8px] font-extrabold px-2.5 py-0.5 rounded uppercase tracking-widest ${
+                            className={`text-[9px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider ${
                               p.urgency === 'URGENT'
-                                ? 'bg-red-500 text-white'
-                                : 'bg-white/5 text-white/50 border border-white/10'
+                                ? 'bg-[#ba1a1a] text-white'
+                                : 'bg-slate-100 text-[#505f76] border border-slate-300'
                             }`}
                           >
                             {p.urgency}
@@ -326,21 +326,21 @@ export default function ConstructionView({
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => handleCheckboxChange(p.id)}
-                            className="rounded text-[#C5A059] border-white/20 focus:ring-[#C5A059] h-4.5 w-4.5 cursor-pointer bg-transparent"
+                            className="rounded text-[#004ac6] border-slate-300 focus:ring-[#004ac6] h-4.5 w-4.5 cursor-pointer"
                           />
                         </div>
 
                         {/* Title */}
-                        <h4 className="text-[13.5px] font-serif italic text-white tracking-tight leading-tight mb-2">
+                        <h4 className="text-[13.5px] font-bold text-[#131b2e] tracking-tight leading-tight mb-2">
                           {p.name}
                         </h4>
 
                         {/* Quantity and Price tag */}
-                        <div className="flex items-center justify-between border-t border-white/5 pt-3">
-                          <span className="text-white/40 text-[12px] font-medium">
-                            Qty: <span className="font-bold text-white">{p.qty}</span>
+                        <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                          <span className="text-[#8c94a5] text-[12px] font-medium">
+                            Qty: <span className="font-bold text-[#131b2e]">{p.qty}</span>
                           </span>
-                          <span className="font-mono text-[#C5A059] font-extrabold text-[13.5px]">
+                          <span className="font-mono text-[#004ac6] font-extrabold text-[13.5px]">
                             ${p.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                           </span>
                         </div>
@@ -349,13 +349,13 @@ export default function ConstructionView({
                         <div className="mt-4 flex gap-2">
                           <button
                             onClick={() => handleApprovePO(p)}
-                            className="flex-1 py-1.5 bg-[#C5A059]/15 text-[#C5A059] text-[10px] uppercase tracking-widest font-bold rounded-lg hover:bg-[#C5A059]/25 transition-all cursor-pointer active:scale-95"
+                            className="flex-1 py-1.5 bg-[#dbe1ff] text-[#00174b] text-[11px] font-bold rounded-lg hover:bg-[#b4c5ff] transition-all cursor-pointer active:scale-95"
                           >
                             Approve
                           </button>
                           <button
                             aria-label="View procurement spec details"
-                            className="p-1.5 border border-white/10 text-white/50 bg-transparent hover:bg-white/5 hover:text-[#C5A059] rounded-md transition-all cursor-pointer"
+                            className="p-1.5 border border-[#c3c6d7] text-[#505f76] bg-transparent hover:bg-slate-50 hover:text-[#004ac6] rounded-md transition-all cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </button>
@@ -373,68 +373,68 @@ export default function ConstructionView({
       {/* Footer statistics block matching exact layout 2 */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 select-none font-sans">
         {/* Analytics card 1: Monthly Spend */}
-        <div className="bg-[#111111] p-5 border border-white/10 rounded-xl">
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+        <div className="bg-white p-5 border border-[#c3c6d7] rounded-xl shadow-xs">
+          <p className="text-[#505f76] text-[11px] font-bold uppercase tracking-wider">
             Monthly Spend
           </p>
-          <p className="text-3xl font-serif italic text-white mt-1">
+          <p className="text-2xl font-bold tracking-tight text-[#131b2e] mt-1">
             $284,500
           </p>
-          <p className="text-emerald-400 text-[10px] uppercase tracking-wider font-bold mt-3 flex items-center gap-1 bg-emerald-500/10 py-1 px-2 rounded w-fit">
+          <p className="text-emerald-600 text-[11px] font-bold mt-2 flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5" />
-            12% vs last term
+            12% from last month
           </p>
         </div>
 
         {/* Analytics card 2: Resolved Issues */}
-        <div className="bg-[#111111] p-5 border border-white/10 rounded-xl">
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+        <div className="bg-white p-5 border border-[#c3c6d7] rounded-xl shadow-xs">
+          <p className="text-[#505f76] text-[11px] font-bold uppercase tracking-wider">
             Resolved Issues
           </p>
-          <p className="text-3xl font-serif italic text-white mt-1">
+          <p className="text-2xl font-bold tracking-tight text-[#131b2e] mt-1">
             84
           </p>
-          <p className="text-[#C5A059] text-[10px] uppercase tracking-wider font-bold mt-3 flex items-center gap-1 bg-[#C5A059]/10 py-1 px-2 rounded w-fit">
+          <p className="text-[#004ac6] text-[11px] font-bold mt-2 flex items-center gap-1">
             <Award className="w-3.5 h-3.5" />
-            Goal: 100/mo
+            Target: 100/mo
           </p>
         </div>
 
         {/* Analytics card 3: Active Vendors face pile */}
-        <div className="bg-[#111111] p-5 border border-white/10 rounded-xl">
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+        <div className="bg-white p-5 border border-[#c3c6d7] rounded-xl shadow-xs">
+          <p className="text-[#505f76] text-[11px] font-bold uppercase tracking-wider">
             Active Vendors
           </p>
-          <p className="text-3xl font-serif italic text-white mt-1">
+          <p className="text-2xl font-bold tracking-tight text-[#131b2e] mt-1">
             22
           </p>
-          <div className="flex -space-x-2 mt-3.5">
+          <div className="flex -space-x-2 mt-2.5">
             {VENDORS.map((v) => (
               <img
                 key={v.id}
                 src={v.avatar}
                 alt={v.name}
                 title={`${v.name} - ${v.role}`}
-                className="w-7.5 h-7.5 rounded-full border-2 border-[#111111] object-cover"
+                className="w-7.5 h-7.5 rounded-full border-2 border-white object-cover"
                 referrerPolicy="no-referrer"
               />
             ))}
-            <div className="w-7.5 h-7.5 rounded-full bg-[#C5A059]/10 border-2 border-[#111111] flex items-center justify-center text-[9px] font-extrabold text-[#C5A059]">
+            <div className="w-7.5 h-7.5 rounded-full bg-[#eaedff] border-2 border-white flex items-center justify-center text-[9px] font-extrabold text-[#004ac6] shadow-xs">
               +19
             </div>
           </div>
         </div>
 
         {/* Analytics card 4: Project Health */}
-        <div className="bg-[#111111] p-5 border border-white/10 rounded-xl relative overflow-hidden group">
-          <p className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em]">
+        <div className="bg-white p-5 border border-[#c3c6d7] rounded-xl shadow-xs relative overflow-hidden group">
+          <p className="text-[#505f76] text-[11px] font-bold uppercase tracking-wider">
             Project Health
           </p>
-          <p className="text-3xl font-serif italic text-white mt-1">
+          <p className="text-2xl font-bold tracking-tight text-[#131b2e] mt-1">
             94%
           </p>
-          <div className="w-full bg-white/10 h-1.5 rounded-full mt-4">
-            <div className="bg-[#C5A059] h-full rounded-full transition-all duration-1000 w-[94%]" />
+          <div className="w-full bg-[#f2f3ff] h-1.5 rounded-full mt-3">
+            <div className="bg-[#004ac6] h-full rounded-full transition-all duration-1000 w-[94%]" />
           </div>
         </div>
       </div>
@@ -445,11 +445,10 @@ export default function ConstructionView({
 // Inline material symbol translator SVG or Icon box
 function ShoppingCartIcon({ text }: { text: string }) {
   return (
-    <div className="p-1 bg-[#C5A059]/10 rounded-md">
-      <svg className="w-4.5 h-4.5 text-[#C5A059]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+    <div className="p-1 bg-[#eaedff] rounded-md">
+      <svg className="w-4.5 h-4.5 text-[#004ac6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
         <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
       </svg>
     </div>
   );
 }
-
